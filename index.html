@@ -14,7 +14,6 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
     />
 
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
@@ -23,6 +22,7 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
     <script id="tailwind-config">
       tailwind.config = {
@@ -152,6 +152,7 @@
         <img
           class="w-full h-full object-cover"
           src="https://lh3.googleusercontent.com/aida-public/AB6AXuB92n-zHx_QlOF2iKYKFvJWNmdO5HO8SwSQz-RQRqOBvY_bGf2dOkiy4sG9Y8OMh2FCf7Z0_6cvzxLgJquZ-ikVYgmIIxJA2ST566K_t0L361rMx97j0lAL8BG5fn1Jzim1qYwC2o6NH5PGiYQXITrXwWcXLfAozhqfP9UwipZf4mx87MKK6Vl5op0JQLdultt0cRUBAZp35mbeASdiIdZCpmvcpnWeEZP9r-UeLlaxAGjdwnfHuDPk6m7wyB8wAG7FrYNaEYCUyy8"
+          decoding="async"
         />
       </div>
     </header>
@@ -572,15 +573,34 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        // System Health Simulation
+        /**
+         * BOLT OPTIMIZATION: Adaptive Simulation
+         * Only runs the simulation when the metrics section is in view and the tab is active.
+         * Reduces CPU cycles on background/unseen elements.
+         */
         const threadEl = document.getElementById("thread-count");
         const latencyEl = document.getElementById("latency-val");
-        setInterval(() => {
+        const metricsSection = document.getElementById("metrics");
+        let simulationVisible = false;
+
+        const updateSimulation = () => {
+          if (!simulationVisible || document.hidden) return;
           if (threadEl)
             threadEl.innerText = 140 + Math.floor(Math.random() * 10);
           if (latencyEl)
             latencyEl.innerText = 15 + Math.floor(Math.random() * 8) + "ms";
-        }, 2000);
+        };
+
+        const simulationInterval = setInterval(updateSimulation, 2000);
+
+        if (metricsSection && "IntersectionObserver" in window) {
+          const observer = new IntersectionObserver((entries) => {
+            simulationVisible = entries[0].isIntersecting;
+          }, { threshold: 0.1 });
+          observer.observe(metricsSection);
+        } else {
+          simulationVisible = true;
+        }
 
         // FAQ Toggle
         document.querySelectorAll(".faq-item").forEach((item) => {
@@ -592,14 +612,26 @@
           });
         });
 
-        // Search Filter
+        /**
+         * BOLT OPTIMIZATION: Memoized & Debounced Search
+         * Caches the text content of cards once to avoid expensive DOM traversal on every keystroke.
+         * Adds a debounce to reduce main-thread thrashing during rapid typing.
+         */
         const searchInput = document.getElementById("package-search");
+        const packageCards = Array.from(document.querySelectorAll(".package-card")).map(card => ({
+          el: card,
+          text: card.textContent.toLowerCase()
+        }));
+
+        let searchDebounceTimer;
         searchInput.addEventListener("input", (e) => {
-          const query = e.target.value.toLowerCase();
-          document.querySelectorAll(".package-card").forEach((card) => {
-            const text = card.textContent.toLowerCase();
-            card.style.display = text.includes(query) ? "flex" : "none";
-          });
+          clearTimeout(searchDebounceTimer);
+          searchDebounceTimer = setTimeout(() => {
+            const query = e.target.value.toLowerCase();
+            packageCards.forEach((card) => {
+              card.el.style.display = card.text.includes(query) ? "flex" : "none";
+            });
+          }, 150);
         });
 
         // Active Nav State
@@ -613,12 +645,6 @@
             link.classList.remove("text-slate-500");
             link.classList.add("bg-primary/20", "text-primary");
           });
-        });
-
-        // Image Performance (Bolt's optimization script)
-        document.querySelectorAll("img").forEach((img) => {
-          img.setAttribute("loading", "lazy");
-          img.setAttribute("decoding", "async");
         });
       });
     </script>
