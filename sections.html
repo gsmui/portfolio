@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kinetic Architect | Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4cd7f6",
+                        "surface-container-highest": "#2d3449",
+                        "on-tertiary": "#4b2800",
+                        "on-surface-variant": "#bcc9cd",
+                        "surface-variant": "#2d3449",
+                        "on-tertiary-container": "#5b3200",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "inverse-on-surface": "#283044",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#e89337",
+                        "surface-container": "#171f33",
+                        "outline-variant": "#3d494c",
+                        "inverse-primary": "#00687a",
+                        "on-secondary-fixed": "#2a1700",
+                        "error": "#ffb4ab",
+                        "background": "#0b1326",
+                        "secondary-container": "#ee9800",
+                        "on-tertiary-fixed-variant": "#6a3b00",
+                        "on-tertiary-fixed": "#2d1600",
+                        "surface": "#0b1326",
+                        "surface-container-high": "#222a3d",
+                        "outline": "#869397",
+                        "surface-tint": "#4cd7f6",
+                        "primary-container": "#06b6d4",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "tertiary-fixed": "#ffdcbf",
+                        "secondary": "#ffb95f",
+                        "on-surface": "#dae2fd",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "primary-fixed": "#acedff",
+                        "secondary-fixed": "#ffddb8",
+                        "on-primary-fixed": "#001f26",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "surface-bright": "#31394d",
+                        "on-secondary-container": "#5b3800",
+                        "on-error": "#690005",
+                        "on-primary": "#003640",
+                        "on-secondary": "#472a00",
+                        "inverse-surface": "#dae2fd",
+                        "tertiary": "#ffb873",
+                        "surface-dim": "#0b1326",
+                        "on-primary-container": "#00424f",
+                        "surface-container-lowest": "#060e20",
+                        "surface-container-low": "#131b2e",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#dae2fd",
+                        "tertiary-fixed-dim": "#ffb873"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(45, 52, 73, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .asymmetric-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30 selection:text-primary">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full z-50 bg-[#0b1326]/60 backdrop-blur-xl shadow-[0px_20px_40px_rgba(0,0,0,0.4)]">
+<div class="flex justify-between items-center px-8 h-20 w-full max-w-[1440px] mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-cyan-400" data-icon="terminal">terminal</span>
+<h1 class="text-xl font-bold tracking-tighter text-cyan-400 font-headline uppercase">KINETIC_ARCHITECT</h1>
+</div>
+<button class="hover:bg-white/5 transition-all duration-300 p-2 rounded-lg">
+<span class="material-symbols-outlined text-slate-400" data-icon="menu">menu</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-md mx-auto space-y-20">
+<!-- Section 1: Technical Skills Grid (STACK) -->
+<section class="space-y-8" id="stack">
+<div class="space-y-2">
+<span class="text-secondary font-label text-[10px] tracking-[0.2em] uppercase">Tech Ecosystem</span>
+<h2 class="text-4xl font-headline font-bold text-on-surface tracking-tight">STACK</h2>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Skill Card -->
+<div class="glass-card p-5 rounded-xl flex flex-col gap-4 shadow-lg">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="php">php</span>
+<span class="text-[10px] font-label text-secondary px-2 py-0.5 bg-secondary/10 rounded-full">CORE</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface uppercase">PHP 8.4+</h3>
+<div class="w-full bg-surface-container h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[95%]"></div>
+</div>
+</div>
+</div>
+<div class="glass-card p-5 rounded-xl flex flex-col gap-4 shadow-lg translate-y-4">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="layers">layers</span>
+<span class="text-[10px] font-label text-primary px-2 py-0.5 bg-primary/10 rounded-full">FW</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface uppercase">Laravel 13</h3>
+<div class="w-full bg-surface-container h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[98%]"></div>
+</div>
+</div>
+</div>
+<div class="glass-card p-5 rounded-xl flex flex-col gap-4 shadow-lg">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="bolt">bolt</span>
+<span class="text-[10px] font-label text-primary px-2 py-0.5 bg-primary/10 rounded-full">UI</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface uppercase">Livewire 4</h3>
+<div class="w-full bg-surface-container h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[90%]"></div>
+</div>
+</div>
+</div>
+<div class="glass-card p-5 rounded-xl flex flex-col gap-4 shadow-lg translate-y-4">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="database">database</span>
+<span class="text-[10px] font-label text-primary px-2 py-0.5 bg-primary/10 rounded-full">DB</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface uppercase">PostgreSQL</h3>
+<div class="w-full bg-surface-container h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Experience Timeline (DEPLOYMENTS) -->
+<section class="space-y-10" id="deployments">
+<div class="space-y-2">
+<span class="text-secondary font-label text-[10px] tracking-[0.2em] uppercase">Milestones</span>
+<h2 class="text-4xl font-headline font-bold text-on-surface tracking-tight uppercase">LOGS</h2>
+</div>
+<div class="relative pl-8 space-y-12">
+<!-- Vertical Track -->
+<div class="absolute left-0 top-2 bottom-2 w-px bg-gradient-to-b from-primary via-outline-variant to-transparent"></div>
+<!-- Timeline Node -->
+<div class="relative">
+<div class="absolute -left-[35px] top-1 w-3 h-3 rounded-full bg-primary shadow-[0_0_10px_rgba(76,215,246,0.6)] border-4 border-background"></div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<span class="font-headline text-primary font-bold text-sm tracking-widest">2024.Q4</span>
+<h3 class="text-xl font-headline font-bold text-on-surface mt-1">KINETIC ARCHITECT LAUNCHED</h3>
+<p class="text-on-surface-variant text-sm mt-2 leading-relaxed">System architecture deployment focusing on performance-first Laravel ecosystems and high-fidelity UI components.</p>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -left-[35px] top-1 w-3 h-3 rounded-full bg-outline-variant border-4 border-background"></div>
+<div class="bg-surface-container-low p-6 rounded-xl opacity-70">
+<span class="font-headline text-slate-500 font-bold text-sm tracking-widest">2022.Q1</span>
+<h3 class="text-xl font-headline font-bold text-on-surface mt-1 uppercase">Lead Architect @ X-SYSTEMS</h3>
+<p class="text-on-surface-variant text-sm mt-2 leading-relaxed">Modernized legacy monolithic structures into microservice clusters using Redis and PHP 8.1 attributes.</p>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -left-[35px] top-1 w-3 h-3 rounded-full bg-outline-variant border-4 border-background"></div>
+<div class="bg-surface-container-low p-6 rounded-xl opacity-50">
+<span class="font-headline text-slate-500 font-bold text-sm tracking-widest">2020.Q3</span>
+<h3 class="text-xl font-headline font-bold text-on-surface mt-1 uppercase">Full Stack Dev @ NEXUS</h3>
+<p class="text-on-surface-variant text-sm mt-2 leading-relaxed">Integrated Livewire as the primary reactive layer for internal enterprise tooling.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Projects Portfolio -->
+<section class="space-y-8" id="portfolio">
+<div class="flex justify-between items-end">
+<div class="space-y-2">
+<span class="text-secondary font-label text-[10px] tracking-[0.2em] uppercase">Featured Work</span>
+<h2 class="text-4xl font-headline font-bold text-on-surface tracking-tight uppercase">CORE</h2>
+</div>
+</div>
+<div class="space-y-12">
+<!-- Project Card 1 -->
+<div class="group relative space-y-4">
+<div class="aspect-[16/10] bg-surface-container-high rounded-xl overflow-hidden shadow-2xl relative">
+<img alt="Server Farm Architecture" class="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-500" data-alt="Monolithic server room with cyan neon lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEqFn6DQrXvVj2XP309HoZkaZcgPoRJosdeG-Ru37ocs748ETqmR-HcCbBEYN1wOlFHq2PeJjAsNi_pe3lS7-xiZ9_kdUnh-7h8buxtTiXTTNMgQyZDOg_9JyFyV_hjhYWnZOUCcLGlNDhjur8ZTnskp0ApEYyBEVFakJMThgnjA6Fdmy091s6fyWO2y_hEk0NfxPlHL8U0AmDIu6IsNBcQ4STn0YDuo09MGob-LBnupqaLPpyYTSYEUR9oixVSOsu5Hj6tkpQZB4"/>
+<div class="absolute top-4 right-4">
+<span class="bg-primary text-on-primary-container px-3 py-1 text-[10px] font-bold tracking-widest uppercase rounded-full shadow-[0_0_15px_rgba(76,215,246,0.4)]">Live View</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-background to-transparent">
+<span class="text-secondary font-label text-[10px] tracking-widest uppercase">Fintech Engine</span>
+<h3 class="text-2xl font-headline font-bold text-white tracking-tight uppercase">NEON_LEDGER</h3>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-3 rounded-lg flex flex-col">
+<span class="text-slate-500 text-[9px] font-bold uppercase tracking-widest">Architecture</span>
+<span class="text-primary text-xs font-bold uppercase">DDD / HEXAGONAL</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg flex flex-col">
+<span class="text-slate-500 text-[9px] font-bold uppercase tracking-widest">Stack</span>
+<span class="text-primary text-xs font-bold uppercase">TALL STACK</span>
+</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="group relative space-y-4">
+<div class="aspect-[16/10] bg-surface-container-high rounded-xl overflow-hidden shadow-2xl relative">
+<img alt="Cybersecurity Circuitry" class="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-500" data-alt="Digital motherboard circuit with glowing light paths" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfoUVdG1coyJskbN2_jIBquCIldADNwEG60FgeuxYkQX4R_ltJLW5R9SA4rQcqbaNa6u-NxRqAyTz_MV2zpR77-1l_DI8b42nxClNPoS8ok7dR_M7kLEWqz968TEbHf2ncNJm-zohNG3Ovfw5_5tzpHS4MGBhVHbIxgg-4GxPNUMBzR0Zwea_n00C0AstFyuCjMw6y_GCzuphZ2IX_2t2b4l_cAizSI6uxlVFTkIVUdE5V7re2M4r6HTA9mvE_Rn9w7VL4QLUU7wU"/>
+<div class="absolute top-4 right-4">
+<span class="bg-primary text-on-primary-container px-3 py-1 text-[10px] font-bold tracking-widest uppercase rounded-full shadow-[0_0_15px_rgba(76,215,246,0.4)]">Live View</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-background to-transparent">
+<span class="text-secondary font-label text-[10px] tracking-widest uppercase">E-Commerce PaaS</span>
+<h3 class="text-2xl font-headline font-bold text-white tracking-tight uppercase">VELOCITY_HUB</h3>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-3 rounded-lg flex flex-col">
+<span class="text-slate-500 text-[9px] font-bold uppercase tracking-widest">Architecture</span>
+<span class="text-primary text-xs font-bold uppercase">Event Sourcing</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg flex flex-col">
+<span class="text-slate-500 text-[9px] font-bold uppercase tracking-widest">Stack</span>
+<span class="text-primary text-xs font-bold uppercase">Laravel / Redis</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: FAQ (QUERY) -->
+<section class="space-y-8" id="faq">
+<div class="space-y-2">
+<span class="text-secondary font-label text-[10px] tracking-[0.2em] uppercase">Knowledge Base</span>
+<h2 class="text-4xl font-headline font-bold text-on-surface tracking-tight uppercase">QUERY</h2>
+</div>
+<div class="space-y-4">
+<!-- Accordion 1 -->
+<div class="bg-surface-container-low rounded-xl p-5 hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex justify-between items-center">
+<h4 class="font-headline font-bold text-on-surface text-sm uppercase tracking-wide">Methodology?</h4>
+<span class="material-symbols-outlined text-primary group-hover:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</div>
+<div class="mt-4 text-on-surface-variant text-sm leading-relaxed">
+                        I utilize a Clean Architecture approach combined with Domain Driven Design (DDD) to ensure long-term maintainability and scalability in complex Laravel applications.
+                    </div>
+</div>
+<!-- Accordion 2 -->
+<div class="bg-surface-container-low rounded-xl p-5 hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex justify-between items-center">
+<h4 class="font-headline font-bold text-on-surface text-sm uppercase tracking-wide">Stack choice?</h4>
+<span class="material-symbols-outlined text-slate-500 group-hover:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</div>
+<div class="hidden mt-4 text-on-surface-variant text-sm leading-relaxed">
+                        The TALL stack (Tailwind, Alpine, Laravel, Livewire) provides the fastest path to interactive, robust applications without the overhead of SPA complexity.
+                    </div>
+</div>
+<!-- Accordion 3 -->
+<div class="bg-surface-container-low rounded-xl p-5 hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex justify-between items-center">
+<h4 class="font-headline font-bold text-on-surface text-sm uppercase tracking-wide">Availability?</h4>
+<span class="material-symbols-outlined text-slate-500 group-hover:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Shell -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 bg-[#131b2e]/80 backdrop-blur-2xl shadow-[0px_-10px_30px_rgba(0,0,0,0.5)] z-50">
+<!-- CORE (Active based on content browsing) -->
+<a class="flex flex-col items-center justify-center text-cyan-400 bg-cyan-400/10 rounded-xl py-2 px-4 shadow-[0_0_15px_rgba(76,215,246,0.2)] scale-95 active:scale-90 duration-200" href="#portfolio">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-['Inter'] font-bold text-[10px] tracking-[0.1em] mt-1">CORE</span>
+</a>
+<!-- STACK -->
+<a class="flex flex-col items-center justify-center text-slate-500 py-2 px-4 hover:text-white transition-all scale-95 active:scale-90 duration-200" href="#stack">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+<span class="font-['Inter'] font-bold text-[10px] tracking-[0.1em] mt-1">STACK</span>
+</a>
+<!-- LOGS -->
+<a class="flex flex-col items-center justify-center text-slate-500 py-2 px-4 hover:text-white transition-all scale-95 active:scale-90 duration-200" href="#deployments">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-['Inter'] font-bold text-[10px] tracking-[0.1em] mt-1">LOGS</span>
+</a>
+<!-- QUERY -->
+<a class="flex flex-col items-center justify-center text-slate-500 py-2 px-4 hover:text-white transition-all scale-95 active:scale-90 duration-200" href="#faq">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-['Inter'] font-bold text-[10px] tracking-[0.1em] mt-1">QUERY</span>
+</a>
+</nav>
+</body></html>
