@@ -572,15 +572,29 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        // System Health Simulation
+        // System Health Simulation Optimization: Pause when hidden
         const threadEl = document.getElementById("thread-count");
         const latencyEl = document.getElementById("latency-val");
-        setInterval(() => {
+        const metricsSection = document.getElementById("metrics");
+        let isVisible = false;
+
+        const updateSimulation = () => {
+          if (!isVisible || document.hidden) return;
           if (threadEl)
             threadEl.innerText = 140 + Math.floor(Math.random() * 10);
           if (latencyEl)
             latencyEl.innerText = 15 + Math.floor(Math.random() * 8) + "ms";
-        }, 2000);
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            isVisible = entries[0].isIntersecting;
+          },
+          { threshold: 0.1 },
+        );
+
+        if (metricsSection) observer.observe(metricsSection);
+        setInterval(updateSimulation, 2000);
 
         // FAQ Toggle
         document.querySelectorAll(".faq-item").forEach((item) => {
@@ -592,15 +606,33 @@
           });
         });
 
-        // Search Filter
+        // Search Filter Optimization: Memoize card text and debounce input
         const searchInput = document.getElementById("package-search");
-        searchInput.addEventListener("input", (e) => {
+        const packageCards = Array.from(
+          document.querySelectorAll(".package-card"),
+        ).map((card) => ({
+          element: card,
+          text: card.textContent.toLowerCase(),
+        }));
+
+        function debounce(func, wait) {
+          let timeout;
+          return function (...args) {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => func.apply(this, args), wait);
+          };
+        }
+
+        const handleSearch = debounce((e) => {
           const query = e.target.value.toLowerCase();
-          document.querySelectorAll(".package-card").forEach((card) => {
-            const text = card.textContent.toLowerCase();
-            card.style.display = text.includes(query) ? "flex" : "none";
+          packageCards.forEach((card) => {
+            card.element.style.display = card.text.includes(query)
+              ? "flex"
+              : "none";
           });
-        });
+        }, 150);
+
+        searchInput.addEventListener("input", handleSearch);
 
         // Active Nav State
         const navLinks = document.querySelectorAll(".nav-link");
