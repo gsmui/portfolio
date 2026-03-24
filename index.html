@@ -573,9 +573,9 @@
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         // System Health Simulation
-        const threadEl = document.getElementById("thread-count");
-        const latencyEl = document.getElementById("latency-val");
         setInterval(() => {
+          const threadEl = document.getElementById("thread-count");
+          const latencyEl = document.getElementById("latency-val");
           if (threadEl)
             threadEl.innerText = 140 + Math.floor(Math.random() * 10);
           if (latencyEl)
@@ -592,14 +592,26 @@
           });
         });
 
-        // Search Filter
+        // Search Filter (Optimized by Bolt ⚡: Memoized content & 150ms Debounce)
         const searchInput = document.getElementById("package-search");
+        const cards = Array.from(
+          document.querySelectorAll(".package-card"),
+        ).map((card) => ({
+          el: card,
+          text: card.textContent.toLowerCase(),
+        }));
+
+        let debounceTimeout;
         searchInput.addEventListener("input", (e) => {
-          const query = e.target.value.toLowerCase();
-          document.querySelectorAll(".package-card").forEach((card) => {
-            const text = card.textContent.toLowerCase();
-            card.style.display = text.includes(query) ? "flex" : "none";
-          });
+          clearTimeout(debounceTimeout);
+          debounceTimeout = setTimeout(() => {
+            const query = e.target.value.toLowerCase();
+            cards.forEach((card) => {
+              card.el.style.display = card.text.includes(query)
+                ? "flex"
+                : "none";
+            });
+          }, 150);
         });
 
         // Active Nav State
