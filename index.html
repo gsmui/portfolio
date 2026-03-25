@@ -592,14 +592,25 @@
           });
         });
 
-        // Search Filter
+        // Search Filter: Performance optimized with debouncing and text memoization
+        // Reduces DOM thrashing and layout shifts during rapid typing
         const searchInput = document.getElementById("package-search");
+        const packageCards = Array.from(
+          document.querySelectorAll(".package-card"),
+        ).map((card) => ({
+          element: card,
+          content: card.textContent.toLowerCase(),
+        }));
+
+        let searchTimeout;
         searchInput.addEventListener("input", (e) => {
-          const query = e.target.value.toLowerCase();
-          document.querySelectorAll(".package-card").forEach((card) => {
-            const text = card.textContent.toLowerCase();
-            card.style.display = text.includes(query) ? "flex" : "none";
-          });
+          clearTimeout(searchTimeout);
+          searchTimeout = setTimeout(() => {
+            const query = e.target.value.toLowerCase();
+            packageCards.forEach(({ element, content }) => {
+              element.style.display = content.includes(query) ? "flex" : "none";
+            });
+          }, 150); // 150ms debounce
         });
 
         // Active Nav State
