@@ -12,9 +12,11 @@ test('verify full portfolio sections and interactivity', async ({ page }) => {
   await expect(page.locator('#stack')).toBeVisible();
   const searchInput = page.locator('#package-search');
   await expect(searchInput).toBeVisible();
-  await searchInput.fill('Blade');
-  const bladeCard = page.locator('.package-card:has-text("Blade")');
-  await expect(bladeCard).toBeVisible();
+  await searchInput.fill('QueryGuard');
+  // Wait for debounce (150ms)
+  await page.waitForTimeout(500);
+  const guardCard = page.locator('.package-card:has-text("QueryGuard")');
+  await expect(guardCard).toBeVisible();
 
   // 3. Verify Timeline & Portfolio
   await expect(page.locator('#timeline')).toBeVisible();
