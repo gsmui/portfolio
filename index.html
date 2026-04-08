@@ -592,14 +592,26 @@
           });
         });
 
-        // Search Filter
+        // Search Filter - Optimized with Memoization & 150ms Debounce
         const searchInput = document.getElementById("package-search");
+        const packageCards = Array.from(
+          document.querySelectorAll(".package-card"),
+        ).map((card) => ({
+          element: card,
+          text: card.textContent.toLowerCase(),
+        }));
+
+        let debounceTimer;
         searchInput.addEventListener("input", (e) => {
-          const query = e.target.value.toLowerCase();
-          document.querySelectorAll(".package-card").forEach((card) => {
-            const text = card.textContent.toLowerCase();
-            card.style.display = text.includes(query) ? "flex" : "none";
-          });
+          clearTimeout(debounceTimer);
+          debounceTimer = setTimeout(() => {
+            const query = e.target.value.toLowerCase();
+            packageCards.forEach((card) => {
+              card.element.style.display = card.text.includes(query)
+                ? "flex"
+                : "none";
+            });
+          }, 150);
         });
 
         // Active Nav State
