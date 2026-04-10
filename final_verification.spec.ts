@@ -4,21 +4,19 @@ test('verify full portfolio sections and interactivity', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('file://' + process.cwd() + '/index.html');
 
-  // 1. Verify Hero & Features
+  // 1. Verify Hero
   await expect(page.locator('#hero')).toBeVisible();
-  await expect(page.locator('#features')).toBeVisible();
 
   // 2. Verify Stack & Registry
   await expect(page.locator('#stack')).toBeVisible();
   const searchInput = page.locator('#package-search');
   await expect(searchInput).toBeVisible();
-  await searchInput.fill('Blade');
-  const bladeCard = page.locator('.package-card:has-text("Blade")');
-  await expect(bladeCard).toBeVisible();
+  await searchInput.fill('QueryGuard');
+  const packageCard = page.locator('.package-card:has-text("QueryGuard")');
+  await expect(packageCard).toBeVisible();
 
-  // 3. Verify Timeline & Portfolio
-  await expect(page.locator('#timeline')).toBeVisible();
-  await expect(page.locator('#portfolio')).toBeVisible();
+  // 3. Verify Metrics
+  await expect(page.locator('#metrics')).toBeVisible();
 
   // 4. Verify FAQ Interactivity
   const faqSection = page.locator('#faq');
@@ -31,8 +29,7 @@ test('verify full portfolio sections and interactivity', async ({ page }) => {
   // We can just check if it's visible after click
   await expect(queryContent).toBeVisible();
 
-  // 5. Verify About & Health Monitor
-  await expect(page.locator('#about')).toBeVisible();
+  // 5. Verify Health Monitor
   const threadCount = page.locator('#thread-count');
   await expect(threadCount).toBeVisible();
   const initialValue = await threadCount.innerText();
