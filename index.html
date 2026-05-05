@@ -592,15 +592,30 @@
           });
         });
 
-        // Search Filter
+        // Search Filter (Optimized with Memoization and 150ms Debounce)
         const searchInput = document.getElementById("package-search");
-        searchInput.addEventListener("input", (e) => {
-          const query = e.target.value.toLowerCase();
-          document.querySelectorAll(".package-card").forEach((card) => {
-            const text = card.textContent.toLowerCase();
-            card.style.display = text.includes(query) ? "flex" : "none";
+        if (searchInput) {
+          // Memoize card text to avoid repetitive DOM querying and textContent access
+          const packageCards = Array.from(
+            document.querySelectorAll(".package-card"),
+          ).map((card) => ({
+            el: card,
+            text: card.textContent.toLowerCase(),
+          }));
+
+          let timeout;
+          searchInput.addEventListener("input", () => {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+              const query = searchInput.value.toLowerCase();
+              packageCards.forEach((card) => {
+                card.el.style.display = card.text.includes(query)
+                  ? "flex"
+                  : "none";
+              });
+            }, 150);
           });
-        });
+        }
 
         // Active Nav State
         const navLinks = document.querySelectorAll(".nav-link");
