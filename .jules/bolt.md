@@ -5,3 +5,7 @@
 ## 2026-03-21 - Playwright Selector Ambiguity
 **Learning:** Using generic text selectors (get_by_text) in Playwright can fail with "strict mode violation" if the design repeats branding or keywords in different roles (e.g., logo vs footer).
 **Action:** Use role-based locators (get_by_role) or more specific CSS selectors to ensure reliable frontend verification.
+
+## 2025-05-15 - LCP Regression via Global Lazy-Loading
+**Learning:** A global script applying 'loading="lazy"' to all images can inadvertently delay the Largest Contentful Paint (LCP) by targeting above-the-fold assets.
+**Action:** Use 'fetchpriority="high"' to mark critical assets and exclude them from global lazy-loading scripts using the ':not([fetchpriority="high"])' selector.
