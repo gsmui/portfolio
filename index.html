@@ -152,6 +152,8 @@
         <img
           class="w-full h-full object-cover"
           src="https://lh3.googleusercontent.com/aida-public/AB6AXuB92n-zHx_QlOF2iKYKFvJWNmdO5HO8SwSQz-RQRqOBvY_bGf2dOkiy4sG9Y8OMh2FCf7Z0_6cvzxLgJquZ-ikVYgmIIxJA2ST566K_t0L361rMx97j0lAL8BG5fn1Jzim1qYwC2o6NH5PGiYQXITrXwWcXLfAozhqfP9UwipZf4mx87MKK6Vl5op0JQLdultt0cRUBAZp35mbeASdiIdZCpmvcpnWeEZP9r-UeLlaxAGjdwnfHuDPk6m7wyB8wAG7FrYNaEYCUyy8"
+          fetchpriority="high"
+          decoding="async"
         />
       </div>
     </header>
@@ -572,10 +574,11 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        // System Health Simulation
+        // System Health Simulation (Bolt's optimization: pause if hidden)
         const threadEl = document.getElementById("thread-count");
         const latencyEl = document.getElementById("latency-val");
         setInterval(() => {
+          if (document.visibilityState !== "visible") return;
           if (threadEl)
             threadEl.innerText = 140 + Math.floor(Math.random() * 10);
           if (latencyEl)
@@ -592,14 +595,25 @@
           });
         });
 
-        // Search Filter
+        // Search Filter (Bolt's optimization: memoization + debounce)
         const searchInput = document.getElementById("package-search");
+        const cards = Array.from(document.querySelectorAll(".package-card")).map(
+          (card) => ({
+            el: card,
+            text: card.textContent.toLowerCase(),
+          }),
+        );
+        let debounceTimer;
         searchInput.addEventListener("input", (e) => {
-          const query = e.target.value.toLowerCase();
-          document.querySelectorAll(".package-card").forEach((card) => {
-            const text = card.textContent.toLowerCase();
-            card.style.display = text.includes(query) ? "flex" : "none";
-          });
+          clearTimeout(debounceTimer);
+          debounceTimer = setTimeout(() => {
+            const query = e.target.value.toLowerCase();
+            cards.forEach((card) => {
+              card.el.style.display = card.text.includes(query)
+                ? "flex"
+                : "none";
+            });
+          }, 150);
         });
 
         // Active Nav State
@@ -615,9 +629,11 @@
           });
         });
 
-        // Image Performance (Bolt's optimization script)
+        // Image Performance (Bolt's optimization script: respect high priority)
         document.querySelectorAll("img").forEach((img) => {
-          img.setAttribute("loading", "lazy");
+          if (img.getAttribute("fetchpriority") !== "high") {
+            img.setAttribute("loading", "lazy");
+          }
           img.setAttribute("decoding", "async");
         });
       });
