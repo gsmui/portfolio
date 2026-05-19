@@ -152,6 +152,8 @@
         <img
           class="w-full h-full object-cover"
           src="https://lh3.googleusercontent.com/aida-public/AB6AXuB92n-zHx_QlOF2iKYKFvJWNmdO5HO8SwSQz-RQRqOBvY_bGf2dOkiy4sG9Y8OMh2FCf7Z0_6cvzxLgJquZ-ikVYgmIIxJA2ST566K_t0L361rMx97j0lAL8BG5fn1Jzim1qYwC2o6NH5PGiYQXITrXwWcXLfAozhqfP9UwipZf4mx87MKK6Vl5op0JQLdultt0cRUBAZp35mbeASdiIdZCpmvcpnWeEZP9r-UeLlaxAGjdwnfHuDPk6m7wyB8wAG7FrYNaEYCUyy8"
+          fetchpriority="high"
+          decoding="async"
         />
       </div>
     </header>
@@ -572,10 +574,13 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        // System Health Simulation
+        // System Health Simulation - Resource optimized
         const threadEl = document.getElementById("thread-count");
         const latencyEl = document.getElementById("latency-val");
         setInterval(() => {
+          // Pause DOM updates when tab is hidden to conserve system resources
+          if (document.visibilityState !== "visible") return;
+
           if (threadEl)
             threadEl.innerText = 140 + Math.floor(Math.random() * 10);
           if (latencyEl)
@@ -592,14 +597,27 @@
           });
         });
 
-        // Search Filter
+        // Search Filter - Optimized with debounce and memoization
         const searchInput = document.getElementById("package-search");
-        searchInput.addEventListener("input", (e) => {
-          const query = e.target.value.toLowerCase();
-          document.querySelectorAll(".package-card").forEach((card) => {
-            const text = card.textContent.toLowerCase();
-            card.style.display = text.includes(query) ? "flex" : "none";
-          });
+        let searchTimeout;
+        // Memoize package cards and their text content to avoid repetitive DOM access
+        const packageCards = Array.from(
+          document.querySelectorAll(".package-card"),
+        ).map((card) => ({
+          el: card,
+          text: card.textContent.toLowerCase(),
+        }));
+
+        searchInput.addEventListener("input", () => {
+          clearTimeout(searchTimeout);
+          searchTimeout = setTimeout(() => {
+            const query = searchInput.value.toLowerCase();
+            packageCards.forEach((card) => {
+              card.el.style.display = card.text.includes(query)
+                ? "flex"
+                : "none";
+            });
+          }, 150); // 150ms debounce for smoother typing performance
         });
 
         // Active Nav State
@@ -616,10 +634,13 @@
         });
 
         // Image Performance (Bolt's optimization script)
-        document.querySelectorAll("img").forEach((img) => {
-          img.setAttribute("loading", "lazy");
-          img.setAttribute("decoding", "async");
-        });
+        // Only lazy load images that are not high priority for LCP
+        document
+          .querySelectorAll("img:not([fetchpriority='high'])")
+          .forEach((img) => {
+            img.setAttribute("loading", "lazy");
+            img.setAttribute("decoding", "async");
+          });
       });
     </script>
   </body>
